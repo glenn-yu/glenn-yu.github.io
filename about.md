@@ -96,8 +96,9 @@ Android 가 본진이지만, 필요하면 React Native 브릿지도 짜고
 > 목표 용량을 설정하면 변환 전에 예상 크기를 확인할 수 있어요.
 > 화면 비율과 해상도를 바꾸고 필요한 구간만 자르는 작업은 기기에서 처리합니다.
 
-[![Download on the App Store](https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg){: width="160"}](https://apps.apple.com/kr/app/id6820540358)
+[![Get it on Google Play](https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png){: width="180"}](https://play.google.com/store/apps/details?id=com.gwangy.videofit) [![Download on the App Store](https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg){: width="160"}](https://apps.apple.com/kr/app/id6820540358)
 
+- **Play Store** — [com.gwangy.videofit](https://play.google.com/store/apps/details?id=com.gwangy.videofit)
 - **App Store** — [VideoFit](https://apps.apple.com/kr/app/id6820540358)
 
 <h3 class="about-project-title"><img src="/assets/projects/damul.png" alt="" width="32" height="32">Damul (다물: K삼국지)</h3>
@@ -105,8 +106,9 @@ Android 가 본진이지만, 필요하면 React Native 브릿지도 짜고
 > 동아시아 삼국시대 정통 전략 시뮬레이션.
 > 고구려·백제·신라·가야의 영토 확장, 역사적 사건 분기, 내정·군사·외교의 지략을 겨룹니다.
 
-[![Download on the App Store](https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg){: width="160"}](https://apps.apple.com/kr/app/id6819287181)
+[![Get it on Google Play](https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png){: width="180"}](https://play.google.com/store/apps/details?id=com.gwangy.damul) [![Download on the App Store](https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg){: width="160"}](https://apps.apple.com/kr/app/id6819287181)
 
+- **Play Store** — [com.gwangy.damul](https://play.google.com/store/apps/details?id=com.gwangy.damul)
 - **App Store** — [다물(多勿) - K삼국지](https://apps.apple.com/kr/app/id6819287181)
 
 ## Links
