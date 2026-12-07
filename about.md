@@ -53,17 +53,17 @@ Android 가 본진이지만, 필요하면 React Native 브릿지도 짜고
 - **Play Store** — [com.gwangy.paletteweather](https://play.google.com/store/apps/details?id=com.gwangy.paletteweather)
 - **App Store** — [PaletteWeather - Weather Color](https://apps.apple.com/kr/app/id6786560640)
 
-<h3 class="about-project-title"><img src="/assets/projects/healingvisualizer.png" alt="" width="32" height="32">Healing Visualizer (힐링 비주얼라이저)</h3>
+<h3 class="about-project-title"><img src="/assets/projects/healingvisualizer.png" alt="" width="32" height="32">포근등</h3>
 
-> 무드 라이트.
-> 잔잔한 비주얼과 색으로 마음을 편안하게 밝혀주는 힐링 앱.
+> 야간 수유에 쓸 조명과 잠들기 전 들을 백색소음을 고를 수 있어요.
+> 자주 쓰는 조명과 소리는 루틴으로 저장해 다시 시작할 수 있습니다.
 
 [![Get it on Google Play](https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png){: width="180"}](https://play.google.com/store/apps/details?id=com.gwangy.healingvisualizer) [![Download on the App Store](https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg){: width="160"}](https://apps.apple.com/kr/app/id6789185043)
 
 - **Play Store** — [com.gwangy.healingvisualizer](https://play.google.com/store/apps/details?id=com.gwangy.healingvisualizer)
-- **App Store** — [힐링 비주얼라이저 - 무드 라이트](https://apps.apple.com/kr/app/id6789185043)
+- **App Store** — [포근등 - 수유등·백색소음](https://apps.apple.com/kr/app/id6789185043)
 
-<h3 class="about-project-title"><img src="/assets/projects/nativelayoutstudio.png" alt="" width="32" height="32">NativeLayoutStudio (레이아웃 스튜디오)</h3>
+<h3 class="about-project-title"><img src="/assets/projects/nativelayoutstudio.png" alt="" width="32" height="32">LayoutStudio (레이아웃 스튜디오)</h3>
 
 > 네이티브 광고 목업 생성기.
 > 캔버스 위에서 에셋을 배치하고 실제 배경에 미리보기 할 수 있습니다.
@@ -73,10 +73,9 @@ Android 가 본진이지만, 필요하면 React Native 브릿지도 짜고
 - **Play Store** — [com.gwangy.nativelayoutstudio](https://play.google.com/store/apps/details?id=com.gwangy.nativelayoutstudio)
 - **App Store** — [LayoutStudio](https://apps.apple.com/kr/app/id6791456061)
 
-<h3 class="about-project-title"><img src="/assets/projects/photofit.png" alt="" width="32" height="32">PhotoFit (포토핏: 사진 리사이저)</h3>
+<h3 class="about-project-title"><img src="/assets/projects/photofit.png" alt="" width="32" height="32">PhotoFit (포토핏: 사진 용량 줄이기)</h3>
 
-> 쉽고 빠른 사진 리사이저.
-> 사진 해상도 변경, 용량 조절 및 비율 맞춤을 간편하게 할 수 있습니다.
+> 제출용 사진의 목표 용량을 정해 저장하거나, 쓰임에 맞게 해상도와 비율을 조정할 수 있어요.
 
 [![Get it on Google Play](https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png){: width="180"}](https://play.google.com/store/apps/details?id=com.gwangy.photofit) [![Download on the App Store](https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg){: width="160"}](https://apps.apple.com/kr/app/photofit-photo-resizer/id6793479273)
 
@@ -94,12 +93,11 @@ Android 가 본진이지만, 필요하면 React Native 브릿지도 짜고
 
 <h3 class="about-project-title"><img src="/assets/projects/videofit.png" alt="" width="32" height="32">VideoFit (비디오핏: 동영상 용량 줄이기)</h3>
 
-> 쉽고 빠른 동영상 리사이저 &amp; 편집기.
-> 영상 용량 줄이기, 화면 비율 맞춤, 해상도 및 구간 편집을 온디바이스로 안전하게 처리합니다.
+> 목표 용량을 설정하면 변환 전에 예상 크기를 확인할 수 있어요.
+> 화면 비율과 해상도를 바꾸고 필요한 구간만 자르는 작업은 기기에서 처리합니다.
 
-[![Get it on Google Play](https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png){: width="180"}](https://play.google.com/store/apps/details?id=com.gwangy.videofit) [![Download on the App Store](https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg){: width="160"}](https://apps.apple.com/kr/app/id6820540358)
+[![Download on the App Store](https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg){: width="160"}](https://apps.apple.com/kr/app/id6820540358)
 
-- **Play Store** — [com.gwangy.videofit](https://play.google.com/store/apps/details?id=com.gwangy.videofit)
 - **App Store** — [VideoFit](https://apps.apple.com/kr/app/id6820540358)
 
 <h3 class="about-project-title"><img src="/assets/projects/damul.png" alt="" width="32" height="32">Damul (다물: K삼국지)</h3>
@@ -107,9 +105,8 @@ Android 가 본진이지만, 필요하면 React Native 브릿지도 짜고
 > 동아시아 삼국시대 정통 전략 시뮬레이션.
 > 고구려·백제·신라·가야의 영토 확장, 역사적 사건 분기, 내정·군사·외교의 지략을 겨룹니다.
 
-[![Get it on Google Play](https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png){: width="180"}](https://play.google.com/store/apps/details?id=com.gwangy.damul) [![Download on the App Store](https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg){: width="160"}](https://apps.apple.com/kr/app/id6819287181)
+[![Download on the App Store](https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg){: width="160"}](https://apps.apple.com/kr/app/id6819287181)
 
-- **Play Store** — [com.gwangy.damul](https://play.google.com/store/apps/details?id=com.gwangy.damul)
 - **App Store** — [다물(多勿) - K삼국지](https://apps.apple.com/kr/app/id6819287181)
 
 ## Links
