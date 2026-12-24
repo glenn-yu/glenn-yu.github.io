@@ -44,7 +44,7 @@
 
     var logEl = overlay.querySelector('.boot-log');
     var pid = String(Math.floor(1000 + Math.random() * 9000));
-    var theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var theme = document.documentElement.getAttribute('data-theme') || 'light';
     var lines = [
       ['D', 'init',      'glenn-yu.github.io booting...'],
       ['V', 'stack',     'kotlin · compose · react-native · spring · adtech'],
@@ -224,11 +224,7 @@
   // 4. Theme toggle
   // ============================================================
   function toggleTheme() {
-    var cur = document.documentElement.getAttribute('data-theme');
-    var sysDark = matchMedia('(prefers-color-scheme: dark)').matches;
-    var next;
-    if (!cur) next = sysDark ? 'light' : 'dark';
-    else next = cur === 'dark' ? 'light' : 'dark';
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
     try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
     setGiscusTheme(next);

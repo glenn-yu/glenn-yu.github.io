@@ -1,6 +1,6 @@
 /* =========================================================
    Glenn Yu — personal site
-   Light/Dark via prefers-color-scheme
+   Light by default, dark via the ⌘K theme toggle
    ========================================================= */
 
 :root {
@@ -19,21 +19,6 @@
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
                "Apple SD Gothic Neo", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0e1116;
-    --bg-soft: #161b22;
-    --fg: #e6edf3;
-    --fg-soft: #a8b3bf;
-    --fg-muted: #768390;
-    --border: #232a33;
-    --accent: #6ea8ff;
-    --accent-hover: #95bdff;
-    --code-bg: #161b22;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
-  }
 }
 
 /* Manual theme overrides (set via Cmd+K palette) */
@@ -395,8 +380,8 @@ html.boot-pending body > .site-footer { visibility: hidden; }
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: #07090c;
-  color: #3ddc84; /* Android green */
+  background: var(--bg);
+  color: #15803d; /* Android green */
   font-family: var(--font-mono);
   display: flex;
   align-items: center;
@@ -408,10 +393,10 @@ html.boot-pending body > .site-footer { visibility: hidden; }
 
 .boot-screen {
   width: min(720px, 100%);
-  border: 1px solid #1c2530;
+  border: 1px solid var(--border);
   border-radius: 10px;
-  background: #0a0d12;
-  box-shadow: 0 0 0 1px rgba(61, 220, 132, 0.08), 0 30px 60px rgba(0, 0, 0, 0.5);
+  background: var(--bg);
+  box-shadow: 0 0 0 1px rgba(21, 128, 61, 0.06), 0 30px 60px rgba(17, 20, 24, 0.1);
   overflow: hidden;
 }
 .boot-bar {
@@ -419,14 +404,14 @@ html.boot-pending body > .site-footer { visibility: hidden; }
   align-items: center;
   gap: 6px;
   padding: 10px 14px;
-  background: #11161d;
-  border-bottom: 1px solid #1c2530;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
 }
 .boot-dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #2a323d;
+  background: var(--border);
 }
 .boot-dot:nth-child(1) { background: #ff5f57; }
 .boot-dot:nth-child(2) { background: #febc2e; }
@@ -434,7 +419,7 @@ html.boot-pending body > .site-footer { visibility: hidden; }
 .boot-title {
   margin-left: 10px;
   font-size: 0.78rem;
-  color: #6b7785;
+  color: var(--fg-muted);
   letter-spacing: 0.02em;
 }
 .boot-log {
@@ -444,14 +429,14 @@ html.boot-pending body > .site-footer { visibility: hidden; }
   line-height: 1.6;
   white-space: pre-wrap;
   word-break: break-all;
-  color: #3ddc84;
+  color: #15803d;
   min-height: 220px;
 }
 .boot-skip {
   margin: 0;
   padding: 12px 20px 18px;
   font-size: 0.75rem;
-  color: #4a5564;
+  color: var(--fg-muted);
   letter-spacing: 0.02em;
 }
 
