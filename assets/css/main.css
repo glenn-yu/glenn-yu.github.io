@@ -1005,3 +1005,13 @@ body.crt-mode::before {
   .post-nav { grid-template-columns: 1fr; }
   .post-nav-next { grid-column: 1; }
 }
+
+/* Theme toggle button (header) */
+.site-nav { align-items: center; }
+.theme-toggle { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; background: var(--bg-soft); border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; cursor: pointer; }
+.theme-toggle:hover { border-color: var(--fg-muted); }
+.theme-icon-light, :root[data-theme="dark"] .theme-icon-dark { display: none; }
+:root[data-theme="dark"] .theme-icon-light { display: inline; }
+@media (max-width: 440px) {
+  .site-brand .brand-name { display: none; }
+}
