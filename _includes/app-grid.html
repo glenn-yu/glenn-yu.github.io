@@ -1,0 +1,15 @@
+<ul class="app-grid">
+  {%- for app in site.data.apps %}
+  <li class="app-card" id="{{ app.id }}">
+    <img class="app-icon" src="{{ '/assets/projects/' | append: app.id | append: '.png' | relative_url }}" alt="" width="48" height="48" loading="lazy">
+    <div class="app-body">
+      <p class="app-name">{{ app.name }}{% if app.sub %} <small>{{ app.sub }}</small>{% endif %}</p>
+      <p class="app-desc">{{ app.desc | escape }}</p>
+      <p class="app-links">
+        <a class="project-tag project-tag-link" href="{{ app.play }}" target="_blank" rel="noopener" aria-label="{{ app.name }} Play Store">Play Store ↗</a>
+        <a class="project-tag project-tag-link" href="{{ app.appstore }}" target="_blank" rel="noopener" aria-label="{{ app.name }} App Store">App Store ↗</a>
+      </p>
+    </div>
+  </li>
+  {%- endfor %}
+</ul>

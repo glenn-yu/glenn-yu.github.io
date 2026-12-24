@@ -16,10 +16,16 @@
     window.SITE_DATA = {
       pages: [
         { title: "Home",  url: "{{ '/' | relative_url }}" },
+        { title: "Posts (전체 글)", url: "{{ '/posts/' | relative_url }}" },
         { title: "About", url: "{{ '/about/' | relative_url }}" },
         { title: "Now",   url: "{{ '/now/' | relative_url }}" },
         { title: "Uses",  url: "{{ '/uses/' | relative_url }}" },
         { title: "확률 퍼즐 컬렉션", url: "{{ '/probability-puzzles/' | relative_url }}" }
+      ],
+      apps: [
+        {%- for a in site.data.apps -%}
+          { name: {{ a.name | jsonify }}, alias: {{ a.alias | default: a.sub | jsonify }}, play: {{ a.play | jsonify }}, appstore: {{ a.appstore | jsonify }} }{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
       ],
       posts: [
         {%- for p in site.posts -%}

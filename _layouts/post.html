@@ -24,7 +24,11 @@ layout: default
   </div>
 
   <footer class="post-footer">
-    <a class="back-link" href="{{ '/' | relative_url }}">← 모든 글</a>
+    <nav class="post-nav" aria-label="이전·다음 글">
+      {% if page.previous %}<a class="post-nav-prev" href="{{ page.previous.url | relative_url }}"><small>← 이전 글</small>{{ page.previous.title }}</a>{% endif %}
+      {% if page.next %}<a class="post-nav-next" href="{{ page.next.url | relative_url }}"><small>다음 글 →</small>{{ page.next.title }}</a>{% endif %}
+    </nav>
+    <a class="back-link" href="{{ '/posts/' | relative_url }}">← 모든 글</a>
   </footer>
 
   {% include giscus.html %}

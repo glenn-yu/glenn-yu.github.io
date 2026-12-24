@@ -118,24 +118,15 @@
       (SITE_DATA.posts || []).map(function (p) {
         return { kind: 'post', title: p.title, sub: p.date, action: function () { location.href = p.url; } };
       }),
+      (SITE_DATA.apps || []).reduce(function (acc, app) {
+        var label = app.name + (app.alias ? ' · ' + app.alias : '');
+        var link = function (store, host, url) {
+          return { kind: 'cmd', title: label + ' (' + store + ')', sub: 'HAMDAE · ' + host, action: function () { window.open(url, '_blank', 'noopener'); } };
+        };
+        return acc.concat(link('Google Play', 'play.google.com', app.play), link('App Store', 'apps.apple.com', app.appstore));
+      }, []),
       [
         { kind: 'cmd', title: '🌗 테마 토글 (다크/라이트)', sub: 'theme', action: toggleTheme },
-        { kind: 'cmd', title: 'SnackPlay (Google Play)', sub: 'HAMDAE · play.google.com', action: function () { window.open('https://play.google.com/store/apps/details?id=com.gwangy.snackplay', '_blank', 'noopener'); } },
-        { kind: 'cmd', title: 'SnackPlay (App Store)', sub: 'HAMDAE · apps.apple.com', action: function () { window.open('https://apps.apple.com/kr/app/id6787878602', '_blank', 'noopener'); } },
-        { kind: 'cmd', title: 'PaletteWeather (Google Play)', sub: 'HAMDAE · play.google.com', action: function () { window.open('https://play.google.com/store/apps/details?id=com.gwangy.paletteweather', '_blank', 'noopener'); } },
-        { kind: 'cmd', title: 'PaletteWeather (App Store)', sub: 'HAMDAE · apps.apple.com', action: function () { window.open('https://apps.apple.com/kr/app/id6786560640', '_blank', 'noopener'); } },
-        { kind: 'cmd', title: 'Healing Visualizer (Google Play)', sub: 'HAMDAE · play.google.com', action: function () { window.open('https://play.google.com/store/apps/details?id=com.gwangy.healingvisualizer', '_blank', 'noopener'); } },
-        { kind: 'cmd', title: 'Healing Visualizer (App Store)', sub: 'HAMDAE · apps.apple.com', action: function () { window.open('https://apps.apple.com/kr/app/id6789185043', '_blank', 'noopener'); } },
-        { kind: 'cmd', title: 'NativeLayoutStudio (Google Play)', sub: 'HAMDAE · play.google.com', action: function () { window.open('https://play.google.com/store/apps/details?id=com.gwangy.nativelayoutstudio', '_blank', 'noopener'); } },
-        { kind: 'cmd', title: 'NativeLayoutStudio (App Store)', sub: 'HAMDAE · apps.apple.com', action: function () { window.open('https://apps.apple.com/kr/app/id6791456061', '_blank', 'noopener'); } },
-        { kind: 'cmd', title: 'PhotoFit (Google Play)', sub: 'HAMDAE · play.google.com', action: function () { window.open('https://play.google.com/store/apps/details?id=com.gwangy.photofit', '_blank', 'noopener'); } },
-        { kind: 'cmd', title: 'PhotoFit (App Store)', sub: 'HAMDAE · apps.apple.com', action: function () { window.open('https://apps.apple.com/kr/app/photofit-photo-resizer/id6793479273', '_blank', 'noopener'); } },
-        { kind: 'cmd', title: 'SnapCaption (Google Play)', sub: 'HAMDAE · play.google.com', action: function () { window.open('https://play.google.com/store/apps/details?id=com.gwangy.snapcaption', '_blank', 'noopener'); } },
-        { kind: 'cmd', title: 'SnapCaption (App Store)', sub: 'HAMDAE · apps.apple.com', action: function () { window.open('https://apps.apple.com/kr/app/snapcaption-photo-captions/id6804244646?l=en-GB', '_blank', 'noopener'); } },
-        { kind: 'cmd', title: 'VideoFit (Google Play)', sub: 'HAMDAE · play.google.com', action: function () { window.open('https://play.google.com/store/apps/details?id=com.gwangy.videofit', '_blank', 'noopener'); } },
-        { kind: 'cmd', title: 'VideoFit (App Store)', sub: 'HAMDAE · apps.apple.com', action: function () { window.open('https://apps.apple.com/kr/app/id6820540358', '_blank', 'noopener'); } },
-        { kind: 'cmd', title: 'Damul (Google Play)', sub: 'HAMDAE · play.google.com', action: function () { window.open('https://play.google.com/store/apps/details?id=com.gwangy.damul', '_blank', 'noopener'); } },
-        { kind: 'cmd', title: 'Damul (App Store)', sub: 'HAMDAE · apps.apple.com', action: function () { window.open('https://apps.apple.com/kr/app/id6819287181', '_blank', 'noopener'); } },
         { kind: 'cmd', title: '🌐 gwangy.com 으로 이동', sub: 'gwangy.com', action: function () { window.open('https://gwangy.com', '_blank', 'noopener'); } },
         { kind: 'cmd', title: '📒 네이버 블로그', sub: 'blog.naver.com/kcskiller', action: function () { window.open('https://blog.naver.com/kcskiller', '_blank', 'noopener'); } },
         { kind: 'cmd', title: '↗ GitHub 으로 이동', sub: 'github.com/glenn-yu', action: function () { window.open('https://github.com/glenn-yu', '_blank', 'noopener'); } },
@@ -341,7 +332,29 @@
   // ============================================================
   // Boot
   // ============================================================
-  function init() { runBoot(); enhancePosts(); }
+  // 긴 글에는 h2 목차를 본문 앞에 접어서 붙인다. (heading anchor 를 붙이기 전에 제목을 읽는다)
+  function buildToc() {
+    var content = document.querySelector('.post-content');
+    if (!content) return;
+    var heads = content.querySelectorAll('h2[id]');
+    if (heads.length < 3) return;
+    var box = document.createElement('details');
+    box.className = 'toc';
+    box.open = window.matchMedia('(min-width: 640px)').matches;
+    box.innerHTML = '<summary>목차</summary><ol></ol>';
+    var ol = box.querySelector('ol');
+    heads.forEach(function (h) {
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = h.textContent.replace(/^\s*\d+\.\s*/, '');
+      li.appendChild(a);
+      ol.appendChild(li);
+    });
+    content.insertBefore(box, content.firstChild);
+  }
+
+  function init() { runBoot(); buildToc(); enhancePosts(); }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {

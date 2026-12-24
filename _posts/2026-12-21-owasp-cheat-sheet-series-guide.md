@@ -180,6 +180,7 @@ Set-Cookie: id=Q3vX...; Path=/; Secure; HttpOnly; SameSite=Lax
 - **DOMPurify 후 재가공 주의**: 새니타이즈한 HTML을 이후에 다시 수정하면 보안 효과가 무력화될 수 있음
 - **CSP는 보조 계층**: 설정 실수가 잦으므로 1차 방어선이 아니라 추가 방어 계층(defense in depth)으로 사용
 
+{% raw %}
 ```tsx
 import DOMPurify from "dompurify";
 
@@ -192,6 +193,7 @@ import DOMPurify from "dompurify";
 // ✅ URL은 스킴 화이트리스트로 검증
 const safeHref = /^https?:\/\//i.test(url) ? url : "#";
 ```
+{% endraw %}
 
 ### 3-4. SQL Injection — 결국 Parameterized Query
 

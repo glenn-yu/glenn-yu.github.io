@@ -680,12 +680,10 @@ body.crt-mode::before {
   letter-spacing: 0.12em;
 }
 .section-note {
-  max-width: 440px;
-  margin: 0;
+  margin: 6px 0 0;
   color: var(--fg-soft);
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   line-height: 1.55;
-  text-align: right;
 }
 .project-card {
   display: grid;
@@ -760,17 +758,7 @@ body.crt-mode::before {
   font-size: 1.1rem;
   transition: transform 0.15s ease, color 0.15s ease;
 }
-.about-project-title {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-.about-project-title img {
-  border-radius: 8px;
-}
-
 @media (max-width: 640px) {
-  .section-note { display: none; }
   .project-card { padding: 16px; }
 }
 
@@ -964,4 +952,71 @@ body.crt-mode::before {
 @media (max-width: 540px) {
   .crash-stack { font-size: 0.78rem; }
   .crash-body { padding: 14px; }
+}
+
+/* Pages (about · now · uses · archive) */
+.post-content, .page-header { overflow-wrap: break-word; }
+.page-header { margin-bottom: 40px; }
+.page-lead { margin: 0; color: var(--fg-soft); }
+.page h1 { margin: 0 0 16px; font-size: clamp(1.7rem, 3.5vw, 2.2rem); line-height: 1.3; }
+.page h2 { margin: 2em 0 0.7em; font-size: 1.25rem; }
+.page blockquote { margin: 1.2em 0; padding: 4px 18px; border-left: 3px solid var(--accent); background: var(--bg-soft); color: var(--fg-soft); }
+.page li { margin: 0.35em 0; }
+.page code { font-family: var(--font-mono); font-size: 0.9em; background: var(--code-bg); padding: 2px 6px; border-radius: 6px; }
+
+/* Section header with trailing link */
+.section-header-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.section-more { font-size: 0.9rem; font-weight: 600; }
+
+/* App grid */
+.page ul.app-grid, .app-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.page .app-card, .app-card {
+  display: flex;
+  gap: 14px;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-soft);
+  scroll-margin-top: 80px;
+}
+.app-icon { flex: 0 0 48px; width: 48px; height: 48px; border-radius: 12px; }
+.app-body { display: flex; flex-direction: column; min-width: 0; }
+.app-body p { margin: 0; }
+.app-name { font-weight: 700; line-height: 1.4; }
+.app-name small { margin-left: 4px; font-weight: 500; font-size: 0.82rem; color: var(--fg-muted); }
+.app-desc { flex: 1; margin: 4px 0 10px !important; color: var(--fg-soft); font-size: 0.88rem; line-height: 1.55; }
+.app-links { display: flex; flex-wrap: wrap; gap: 6px; }
+@media (max-width: 640px) {
+  .page ul.app-grid, .app-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Archive */
+.post-list-compact .post-item { padding: 14px 0; }
+.post-list-compact .post-link { font-size: 1rem; }
+.post-item-cats { margin: 2px 0 0; font-size: 0.82rem; color: var(--fg-muted); }
+.page-header kbd { font-family: var(--font-mono); font-size: 0.8em; padding: 1px 5px; border: 1px solid var(--border); border-radius: 4px; }
+.projects-experiments { margin-top: -24px; margin-bottom: 0; }
+
+/* Post: table of contents, tables, prev/next */
+.toc { margin: 0 0 32px; padding: 14px 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-soft); font-size: 0.93rem; }
+.toc summary { cursor: pointer; font-weight: 700; }
+.toc ol { margin: 10px 0 0; }
+.post-content table { display: block; width: max-content; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 0.92em; }
+.post-content th, .post-content td { padding: 8px 12px; border: 1px solid var(--border); text-align: left; vertical-align: top; }
+.post-content th { background: var(--bg-soft); }
+.post-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+.post-nav a { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius); color: var(--fg); font-size: 0.9rem; line-height: 1.5; }
+.post-nav small { color: var(--fg-muted); }
+.post-nav-next { grid-column: 2; text-align: right; }
+@media (max-width: 540px) {
+  .post-nav { grid-template-columns: 1fr; }
+  .post-nav-next { grid-column: 1; }
 }

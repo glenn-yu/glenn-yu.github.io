@@ -1,5 +1,5 @@
 ---
-layout: default
+layout: page
 title: Uses
 permalink: /uses/
 ---
@@ -12,8 +12,13 @@ permalink: /uses/
 
 - **IDE** — Android Studio (본진), IntelliJ IDEA, VS Code
 - **Terminal** — iTerm2 + zsh
-- **AI Pair** — Claude Code (CLI)
 - **Git GUI** — 가끔 SourceTree, 평소엔 CLI
+
+## 🤖 AI 에이전트
+
+- **주로 쓰는 CLI** — Claude Code, Codex CLI, Antigravity (`agy`)
+- **인계 방식** — 세션 기억 대신 Git 체크포인트와 교차 리뷰 ([자세히]({{ '/posts/multi-agent-cli-neutral-handoff/' | relative_url }}))
+- **로컬 LLM** — Apple Silicon + MLX 조합으로 가벼운 작업을 로컬에 넘기는 구성 ([자세히]({{ '/posts/local-mlx-llm-cloud-token-optimization/' | relative_url }}))
 
 ## 🎨 Fonts
 
@@ -24,15 +29,22 @@ permalink: /uses/
 ## 📱 Mobile Dev
 
 - **Android** — Kotlin, Jetpack Compose, Coroutines, Hilt, Room
+- **iOS** — Swift, SwiftUI
 - **Cross-platform** — React Native (브릿지 작업)
 - **Build** — Gradle (KTS), GitHub Actions
-- **Testing** — JUnit, MockK, Espresso
+- **Testing** — JUnit, Robolectric, MockK, Espresso, XCTest
 
 ## 🌐 Web / Backend
 
 - **Java/Kotlin** — Spring Boot
 - **PHP** — 레거시 광고 서버 작업
 - **Node** — 가벼운 도구·자동화
+
+## 📝 이 블로그
+
+- **생성기** — Jekyll + GitHub Pages
+- **댓글** — giscus (GitHub Discussions)
+- **글꼴** — Pretendard
 
 ## 🔧 Productivity
 

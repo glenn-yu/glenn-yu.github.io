@@ -11,133 +11,29 @@ layout: default
     모바일, 웹, 서버를 넘나들며 기술적 가치를 탐구합니다.
   </p>
   <div class="hero-cta">
-    <a class="btn btn-primary" href="{{ '/about/' | relative_url }}">About me</a>
+    <a class="btn btn-primary" href="{{ '/posts/' | relative_url }}">글 읽기</a>
+    <a class="btn btn-ghost" href="{{ '/about/' | relative_url }}">About me</a>
     <a class="btn btn-ghost" href="https://github.com/{{ site.author.github }}" target="_blank" rel="noopener">GitHub →</a>
   </div>
 </section>
 
+<section class="posts">
+  <header class="section-header section-header-row">
+    <h2>Recent Posts</h2>
+    <a class="section-more" href="{{ '/posts/' | relative_url }}">전체 {{ site.posts.size }}개 →</a>
+  </header>
+  <ul class="post-list">
+    {% for post in site.posts limit: 6 %}{% include post-item.html post=post %}{% endfor %}
+  </ul>
+</section>
+
 <section class="projects">
   <header class="section-header">
-    <div>
-      <p class="section-kicker">HAMDAE APP FAMILY</p>
-      <h2>Mobile Apps</h2>
-    </div>
-    <p class="section-note">하나의 오리지널 캐릭터가 앱마다 다른 역할을 맡는 8개의 twin-native 앱입니다.</p>
+    <p class="section-kicker">HAMDAE APP FAMILY</p>
+    <h2>Mobile Apps</h2>
+    <p class="section-note">하나의 오리지널 캐릭터가 앱마다 다른 역할을 맡는 {{ site.data.apps.size }}개의 앱입니다. Android와 iOS를 각각 네이티브로 만듭니다.</p>
   </header>
-  <div class="project-card">
-    <img class="project-icon" src="{{ '/assets/projects/snackplay.png' | relative_url }}" alt="SnackPlay 앱 아이콘" width="48" height="48" loading="lazy">
-    <span class="project-body">
-      <span class="project-title">SnackPlay <small>스낵플레이</small></span>
-      <span class="project-desc">데이터 기반 캐주얼 게임 &amp; 리워드 플랫폼. 짧게 즐기는 게임 + 실시간 랭킹.</span>
-      <span class="project-meta">
-        <span class="project-tag">Android</span>
-        <span class="project-tag">iOS</span>
-        <span class="project-tag project-tag-family">HAMDAE</span>
-        <a class="project-tag project-tag-link" href="https://play.google.com/store/apps/details?id=com.gwangy.snackplay" target="_blank" rel="noopener">Play Store ↗</a>
-        <a class="project-tag project-tag-link" href="https://apps.apple.com/kr/app/id6787878602" target="_blank" rel="noopener">App Store ↗</a>
-      </span>
-    </span>
-  </div>
-  <div class="project-card">
-    <img class="project-icon" src="{{ '/assets/projects/paletteweather.png' | relative_url }}" alt="PaletteWeather 앱 아이콘" width="48" height="48" loading="lazy">
-    <span class="project-body">
-      <span class="project-title">PaletteWeather <small>팔레트웨더</small></span>
-      <span class="project-desc">색으로 읽는 날씨. 시간대별 컬러 팔레트로 오늘의 하늘을 한눈에.</span>
-      <span class="project-meta">
-        <span class="project-tag">Android</span>
-        <span class="project-tag">iOS</span>
-        <span class="project-tag project-tag-family">HAMDAE</span>
-        <a class="project-tag project-tag-link" href="https://play.google.com/store/apps/details?id=com.gwangy.paletteweather" target="_blank" rel="noopener">Play Store ↗</a>
-        <a class="project-tag project-tag-link" href="https://apps.apple.com/kr/app/id6786560640" target="_blank" rel="noopener">App Store ↗</a>
-      </span>
-    </span>
-  </div>
-  <div class="project-card">
-    <img class="project-icon" src="{{ '/assets/projects/healingvisualizer.png' | relative_url }}" alt="포근등 앱 아이콘" width="48" height="48" loading="lazy">
-    <span class="project-body">
-      <span class="project-title">포근등</span>
-      <span class="project-desc">수유등과 백색소음. 야간 수유에 쓸 조명과 잠들기 전 들을 소리를 고를 수 있어요.</span>
-      <span class="project-meta">
-        <span class="project-tag">iOS</span>
-        <span class="project-tag">Android</span>
-        <span class="project-tag">Swift</span>
-        <span class="project-tag project-tag-family">HAMDAE</span>
-        <a class="project-tag project-tag-link" href="https://play.google.com/store/apps/details?id=com.gwangy.healingvisualizer" target="_blank" rel="noopener">Play Store ↗</a>
-        <a class="project-tag project-tag-link" href="https://apps.apple.com/kr/app/id6789185043" target="_blank" rel="noopener">App Store ↗</a>
-      </span>
-    </span>
-  </div>
-  <div class="project-card">
-    <img class="project-icon" src="{{ '/assets/projects/nativelayoutstudio.png' | relative_url }}" alt="LayoutStudio 앱 아이콘" width="48" height="48" loading="lazy">
-    <span class="project-body">
-      <span class="project-title">LayoutStudio <small>레이아웃 스튜디오</small></span>
-      <span class="project-desc">네이티브 광고 목업 생성기. 캔버스 위에서 에셋을 배치하고 실제 배경에 미리보기.</span>
-      <span class="project-meta">
-        <span class="project-tag">iOS</span>
-        <span class="project-tag">Android</span>
-        <span class="project-tag">Swift</span>
-        <span class="project-tag project-tag-family">HAMDAE</span>
-        <a class="project-tag project-tag-link" href="https://play.google.com/store/apps/details?id=com.gwangy.nativelayoutstudio" target="_blank" rel="noopener">Play Store ↗</a>
-        <a class="project-tag project-tag-link" href="https://apps.apple.com/kr/app/id6791456061" target="_blank" rel="noopener">App Store ↗</a>
-      </span>
-    </span>
-  </div>
-  <div class="project-card">
-    <img class="project-icon" src="{{ '/assets/projects/photofit.png' | relative_url }}" alt="PhotoFit 앱 아이콘" width="48" height="48" loading="lazy">
-    <span class="project-body">
-      <span class="project-title">PhotoFit <small>포토핏</small></span>
-      <span class="project-desc">사진 용량을 줄이고 해상도나 비율을 맞추는 앱. 제출용 사진을 목표 용량에 맞춰 저장할 수 있어요.</span>
-      <span class="project-meta">
-        <span class="project-tag">Android</span>
-        <span class="project-tag">iOS</span>
-        <span class="project-tag project-tag-family">HAMDAE</span>
-        <a class="project-tag project-tag-link" href="https://play.google.com/store/apps/details?id=com.gwangy.photofit" target="_blank" rel="noopener">Play Store ↗</a>
-        <a class="project-tag project-tag-link" href="https://apps.apple.com/kr/app/photofit-photo-resizer/id6793479273" target="_blank" rel="noopener">App Store ↗</a>
-      </span>
-    </span>
-  </div>
-  <div class="project-card">
-    <img class="project-icon" src="{{ '/assets/projects/snapcaption.png' | relative_url }}" alt="SnapCaption 앱 아이콘" width="48" height="48" loading="lazy">
-    <span class="project-body">
-      <span class="project-title">SnapCaption <small>스냅캡션</small></span>
-      <span class="project-desc">사진 한 장과 키워드로 소셜 캡션과 해시태그를 만드는 오프라인 캡션 크리에이터.</span>
-      <span class="project-meta">
-        <span class="project-tag">Android</span>
-        <span class="project-tag">iOS</span>
-        <span class="project-tag project-tag-family">HAMDAE</span>
-        <a class="project-tag project-tag-link" href="https://play.google.com/store/apps/details?id=com.gwangy.snapcaption" target="_blank" rel="noopener">Play Store ↗</a>
-        <a class="project-tag project-tag-link" href="https://apps.apple.com/kr/app/snapcaption-photo-captions/id6804244646?l=en-GB" target="_blank" rel="noopener">App Store ↗</a>
-      </span>
-    </span>
-  </div>
-  <div class="project-card">
-    <img class="project-icon" src="{{ '/assets/projects/videofit.png' | relative_url }}" alt="VideoFit 앱 아이콘" width="48" height="48" loading="lazy">
-    <span class="project-body">
-      <span class="project-title">VideoFit <small>비디오핏</small></span>
-      <span class="project-desc">동영상의 목표 용량을 정하고 변환 전 예상 크기를 확인할 수 있어요. 화면 비율 조정과 구간 자르기도 기기에서 처리합니다.</span>
-      <span class="project-meta">
-        <span class="project-tag">Android</span>
-        <span class="project-tag">iOS</span>
-        <span class="project-tag project-tag-family">HAMDAE</span>
-        <a class="project-tag project-tag-link" href="https://play.google.com/store/apps/details?id=com.gwangy.videofit" target="_blank" rel="noopener">Play Store ↗</a>
-        <a class="project-tag project-tag-link" href="https://apps.apple.com/kr/app/id6820540358" target="_blank" rel="noopener">App Store ↗</a>
-      </span>
-    </span>
-  </div>
-  <div class="project-card">
-    <img class="project-icon" src="{{ '/assets/projects/damul.png' | relative_url }}" alt="Damul 앱 아이콘" width="48" height="48" loading="lazy">
-    <span class="project-body">
-      <span class="project-title">Damul <small>다물(多勿)</small></span>
-      <span class="project-desc">동아시아 삼국시대 정통 전략 시뮬레이션. 고구려·백제·신라·가야의 영토 확장과 지략 대결.</span>
-      <span class="project-meta">
-        <span class="project-tag">Android</span>
-        <span class="project-tag">iOS</span>
-        <span class="project-tag project-tag-family">HAMDAE</span>
-        <a class="project-tag project-tag-link" href="https://play.google.com/store/apps/details?id=com.gwangy.damul" target="_blank" rel="noopener">Play Store ↗</a>
-        <a class="project-tag project-tag-link" href="https://apps.apple.com/kr/app/id6819287181" target="_blank" rel="noopener">App Store ↗</a>
-      </span>
-    </span>
-  </div>
+  {% include app-grid.html %}
 </section>
 
 <section class="projects projects-experiments">
@@ -157,30 +53,4 @@ layout: default
     </span>
     <span class="project-arrow">→</span>
   </a>
-</section>
-
-<section class="posts">
-  <header class="section-header">
-    <h2>Recent Posts</h2>
-  </header>
-
-  {% if site.posts.size > 0 %}
-    <ul class="post-list">
-      {% for post in site.posts limit: 10 %}
-        <li class="post-item">
-          <a class="post-link" href="{{ post.url | relative_url }}">
-            <span class="post-item-title">{{ post.title }}</span>
-            <time class="post-item-date" datetime="{{ post.date | date_to_xmlschema }}">
-              {{ post.date | date: "%Y.%m.%d" }}
-            </time>
-          </a>
-          {% if post.excerpt %}
-            <p class="post-item-excerpt">{{ post.excerpt | strip_html | truncate: 140 }}</p>
-          {% endif %}
-        </li>
-      {% endfor %}
-    </ul>
-  {% else %}
-    <p class="empty">아직 작성된 글이 없습니다.</p>
-  {% endif %}
 </section>
